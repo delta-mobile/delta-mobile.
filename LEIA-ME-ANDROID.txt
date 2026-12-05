@@ -1,24 +1,41 @@
-DELTA MOBILE — PACOTE ANDROID (v3.0)
+# DELTA MOBILE — configuração para gerar APK
 
-O QUE É
-Este pacote contém o site DELTA MOBILE 3.0 dentro de uma estrutura Capacitor para gerar um aplicativo Android. Ele ainda NÃO contém um APK compilado.
+Este pacote adiciona a compilação Android ao repositório que já publica o site no GitHub Pages.
+Ele **não substitui o seu `index.html`**: o workflow usa o `index.html` que já está na raiz do repositório.
 
-COMO GERAR O APK PELO GITHUB USANDO O CELULAR
-1. Extraia este ZIP no celular.
-2. Crie um repositório novo no GitHub (público ou privado).
-3. Envie TODOS os arquivos e pastas desta pasta para a raiz do repositório. Não envie apenas o index.html.
-4. Abra a aba Actions do repositório.
-5. Se aparecer, confirme a habilitação de GitHub Actions.
-6. Abra o workflow "Build DELTA MOBILE APK" e toque em Run workflow. Um push na branch main também inicia a compilação.
-7. Aguarde o workflow terminar com sucesso.
-8. Abra a execução concluída e procure Artifacts.
-9. Baixe "DELTA-MOBILE-debug-APK.zip", extraia e localize app-debug.apk.
-10. No Android, abra o APK baixado e siga a instalação. O Android pode pedir autorização para instalar esse arquivo obtido pelo navegador/gerenciador.
+## O que enviar ao repositório
 
-OBSERVAÇÕES
-- A compilação é feita pelos servidores do GitHub Actions; o celular só é usado para enviar os arquivos e baixar o resultado.
-- O APK gerado é de depuração (debug), adequado para testes. Não é uma versão assinada para publicação na Play Store.
-- Se o GitHub apresentar erro, envie uma captura da tela da execução/erro para diagnosticar.
-- Faça backup dos projetos salvos no navegador antes de trocar de ambiente; o armazenamento local do navegador e o armazenamento do app instalado podem ser separados.
-- Este app é um workspace independente de estudo e edição Lua. Não injeta scripts no Roblox, não contorna anti-cheat e não executa código dentro de jogos.
-- O console atual é somente uma prévia limitada de chamadas print com texto literal; não é um interpretador Lua real.
+Extraia este ZIP e envie **o conteúdo** para a raiz do repositório existente, mantendo a estrutura:
+
+- `.github/workflows/build-apk.yml`
+- `package.json`
+- `capacitor.config.json`
+- `scripts/prepare-web.mjs`
+
+Não apague nem substitua o `index.html` que já funciona no GitHub Pages.
+Se o GitHub ou o gerenciador de arquivos esconder pastas iniciadas por ponto, confirme que a pasta `.github` foi enviada.
+
+## Como gerar o APK pelo celular
+
+1. Abra o repositório no GitHub e entre na aba **Ações / Actions**.
+2. Depois que o workflow aparecer, abra **Build DELTA MOBILE APK**.
+3. Toque em **Run workflow** e confirme em **Run workflow**.
+4. Aguarde a execução terminar com um ícone verde.
+5. Abra a execução concluída e procure **Artifacts**.
+6. Baixe `DELTA-MOBILE-APK` e extraia o arquivo `app-debug.apk`.
+
+O workflow também inicia automaticamente quando os arquivos relevantes são enviados para `main` ou `master`.
+
+## Observações importantes
+
+- O APK gerado é uma versão **debug/de teste**, não uma publicação assinada para a Play Store.
+- O aplicativo empacota o site atual dentro de um contêiner Android via Capacitor.
+- O processo espera que o site principal esteja em `index.html` na raiz.
+- Se o site usar outros arquivos locais, mantenha-os em pastas como `assets`, `css`, `js`, `images`, `img` ou `fonts`; o script copia essas pastas para o aplicativo.
+- Recursos carregados por URLs externas ainda dependem de conexão com a internet.
+- O console web que já existe continua sendo apenas a prévia que o próprio site implementa. Esta configuração não adiciona um interpretador Lua.
+- Este projeto é um aplicativo independente. Não injeta código, não modifica Roblox e não contorna proteções de jogos.
+
+## Se o workflow não aparecer
+
+Confirme se `.github/workflows/build-apk.yml` foi enviado para a branch padrão do repositório. Depois abra **Actions** novamente. Se o GitHub pedir para habilitar Actions, habilite para este repositório.
