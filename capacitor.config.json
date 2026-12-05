@@ -1,0 +1,8 @@
+{
+  "appId": "com.deltamobile.app",
+  "appName": "DELTA MOBILE",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
